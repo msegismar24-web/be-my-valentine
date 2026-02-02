@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 🐱💛</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #fff3b0, #ffe066);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fffde7;
+      border-radius: 24px;
+      padding: 32px 24px;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #f59f00;
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #6b4f00;
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .cats {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .yes {
+      background: #ffd43b;
+      color: #5c3b00;
+      box-shadow: 0 8px 0 #f1c40f;
+    }
+
+    .no {
+      background: #fff;
+      color: #999;
+      box-shadow: 0 6px 0 #ddd;
+      position: relative;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .yes:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #f1c40f;
+    }
+
+    .no:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #ddd;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: #8a6d00;
+    }
+
+    .floating-cat {
+      position: absolute;
+      font-size: 1.8rem;
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.7;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="floating-cat" style="top: 10%; left: 8%;">🐱</div>
+  <div class="floating-cat" style="top: 20%; right: 10%; animation-delay: 1s;">😺</div>
+  <div class="floating-cat" style="bottom: 15%; left: 12%; animation-delay: 2s;">🐈</div>
+  <div class="floating-cat" style="bottom: 20%; right: 14%; animation-delay: 3s;">😽</div>
+
+  <div class="card">
+    <div class="cats">🐱💛🐱💛🐱</div>
+    <h1>Will you be my Valentine?</h1>
+    <p>
+      <em>(Just a little late)</em> 😅<br>
+      Like a cat, I may wander…<br>
+      but I always come back to you 💛
+    </p>
+
+    <div class="btns">
+      <button class="yes" onclick="sayYes()">Yes 😻</button>
+      <button class="no" onclick="runAway(this)">No 🙀</button>
+    </div>
+
+    <div class="footer">
+      Made with love, cats, and a little yellow chaos ✨
+    </div>
+  </div>
+
+  <audio id="bgm" loop>
+    <source src="kahel-na-langit.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function sayYes() {
+      const music = document.getElementById("bgm");
+      if (music) music.play();
+
+      document.body.innerHTML = `
+        <div style="
+          display:flex;
+          flex-direction:column;
+          align-items:center;
+          justify-content:center;
+          height:100vh;
+          background:#ffe066;
+          font-family:'Comic Sans MS',sans-serif;
+          text-align:center;
+        ">
+          <div style="font-size:3rem;">😻😻😻</div>
+          <h1 style="color:#f59f00;">YAY!!!</h1>
+          <p style="font-size:1.2rem;color:#6b4f00;">
+            You just made this cat very very happy 🐾💛<br>
+            <strong>I love you my Somi!</strong> 😽💛
+          </p>
+          <p style="font-size:2rem;">🐱💛🐱💛🐱</p>
+        </div>
+      `;
+    }
+
+    function runAway(btn) {
+      const x = Math.random() * 160 - 80;
+      const y = Math.random() * 160 - 80;
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
